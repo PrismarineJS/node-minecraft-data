@@ -79,6 +79,7 @@ function toMajor (mcVersion, preNetty, typeArg) {
   const parts = (mcVersion + '').split('_')
   const type = typeArg || (parts.length === 2 ? parts[0] : 'pc')
   const version = parts.length === 2 ? parts[1] : mcVersion
+  if (!Object.prototype.hasOwnProperty.call(data, type)) return null
   let majorVersion
   if (data[type][version]) {
     majorVersion = version

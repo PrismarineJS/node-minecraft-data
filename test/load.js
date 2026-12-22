@@ -29,6 +29,12 @@ describe('load', () => {
     const bedrock16220 = require('minecraft-data')('bedrock_1.16.220')
     assert.strictEqual(bedrock16220.isNewerOrEqualTo('1.16.210'), true, 'bedrock_1.16.220>bedrock_1.16.210')
   })
+  it('returns null for unknown version type prefixes instead of throwing', () => {
+    const mcData = require('..')
+    assert.strictEqual(mcData('unknown_1.20'), null)
+    assert.strictEqual(mcData('java_1.20.4'), null)
+    assert.strictEqual(mcData('toString_1.20'), null)
+  })
 })
 
 describe('versions with block data have block state IDs', () => {
